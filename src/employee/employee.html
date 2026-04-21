@@ -1,0 +1,93 @@
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <h2 class="page-title">
+      Employee Management
+      <span>{{ totalitems }} total employees</span>
+    </h2>
+    <button class="btn-add" (click)="add()">
+      ＋ Add Employee
+    </button>
+  </div>
+
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input
+      class="search-input"
+      [formControl]="search"
+      placeholder="Search by name, email or role…"
+    />
+  </div>
+
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th (click)="sort('name')">
+            Name <span class="sort-icon">{{ sortBy === 'name' ? (sortOrder === 'asc' ? '↑' : '↓') : '↕' }}</span>
+          </th>
+          <th (click)="sort('email')">
+            Email <span class="sort-icon">{{ sortBy === 'email' ? (sortOrder === 'asc' ? '↑' : '↓') : '↕' }}</span>
+          </th>
+          <th (click)="sort('role')">
+            Role <span class="sort-icon">{{ sortBy === 'role' ? (sortOrder === 'asc' ? '↑' : '↓') : '↕' }}</span>
+          </th>
+          <th (click)="sort('joiningDate')">
+            Joining Date <span class="sort-icon">{{ sortBy === 'joiningDate' ? (sortOrder === 'asc' ? '↑' : '↓') : '↕' }}</span>
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+
+        <tr *ngIf="loading" class="loading-row">
+          <td colspan="5">
+            <div class="loading-cell">
+              <div class="spinner spinner-blue"></div>
+              <span class="loading-label">Fetching employees…</span>
+            </div>
+          </td>
+        </tr>
+
+
+        <tr *ngFor="let e of employees" [style.animation-delay]="'0ms'">
+          <td>{{ e.name }}</td>
+          <td>{{ e.email }}</td>
+          <td><span class="role-badge">{{ e.role }}</span></td>
+          <td>{{ e.joiningDate | date:'dd MMM yyyy' }}</td>
+          <td>
+            <button class="btn-edit"   (click)="edit(e)">✏️ Edit</button>
+            <button class="btn-delete" (click)="delete(e._id)">🗑️ Delete</button>
+          </td>
+        </tr>
+
+
+        <tr *ngIf="!loading && employees.length === 0">
+          <td colspan="5">
+            <div class="empty-state">
+              <div class="empty-icon">📋</div>
+              <p class="empty-title">No employees found</p>
+              <p class="empty-sub">Try adjusting your search or add a new employee.</p>
+            </div>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+
+    <div class="paginator-wrapper">
+      <mat-paginator
+        [length]="totalitems"
+        [pageSize]="limit"
+        [pageSizeOptions]="[5, 10, 20]"
+        (page)="onPageChange($event)">
+      </mat-paginator>
+    </div>
+  </div>
+
+</div>

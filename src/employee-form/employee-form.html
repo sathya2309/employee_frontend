@@ -1,0 +1,52 @@
+<h2 class="form-heading">{{ isEdit ? '✏️ Edit Employee' : '➕ Add Employee' }}</h2>
+
+
+<div *ngIf="loading && isEdit" class="form-loading">
+  <div class="spinner"></div>
+  <p>Loading employee data…</p>
+</div>
+
+
+<form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!loading || !isEdit">
+
+  <div class="field-group">
+    <label class="field-label">Full Name</label>
+    <input formControlName="name" placeholder="e.g. Alice Green" />
+    <div class="field-error" *ngIf="form.get('name')?.invalid && form.get('name')?.touched">
+      ⚠️ Name is required
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label class="field-label">Email Address</label>
+    <input formControlName="email" placeholder="e.g. alice@example.com" />
+    <div class="field-error" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+      ⚠️ A valid email address is required
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label class="field-label">Role</label>
+    <input formControlName="role" placeholder="e.g. Developer, Designer…" />
+    <div class="field-error" *ngIf="form.get('role')?.invalid && form.get('role')?.touched">
+      ⚠️ Role is required
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label class="field-label">Joining Date</label>
+    <input type="date" formControlName="joiningDate" />
+    <div class="field-error" *ngIf="form.get('joiningDate')?.invalid && form.get('joiningDate')?.touched">
+      ⚠️ Joining date is required
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="button" class="btn-back" (click)="goBack()">← Back</button>
+    <button type="submit" class="btn-submit" [disabled]="form.invalid || loading">
+      <span *ngIf="loading" class="spinner spinner-sm"></span>
+      <span>{{ loading ? 'Saving…' : (isEdit ? 'Update Employee' : 'Add Employee') }}</span>
+    </button>
+  </div>
+
+</form>

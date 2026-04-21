@@ -1,0 +1,32 @@
+<div class="login-container">
+  <div class="login-card">
+
+    <div class="login-icon">👤</div>
+    <h2>Welcome</h2>
+    <p class="subtitle">Sign in to your admin account</p>
+
+    <form [formGroup]="form" (ngSubmit)="login()">
+
+      <div class="input-group">
+        <label class="input-label">Email</label>
+        <input type="email" placeholder="admin@example.com" formControlName="email" autocomplete="email">
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Password</label>
+        <input type="password" placeholder="••••••••" formControlName="password" autocomplete="current-password">
+      </div>
+
+      <button type="submit" class="btn-login" [disabled]="form.invalid || loading">
+        <span *ngIf="loading" class="spinner spinner-sm"></span>
+        <span>{{ loading ? 'Signing in…' : 'Sign In' }}</span>
+      </button>
+
+    </form>
+
+    <div *ngIf="errorMsg" class="error-msg">
+      ⚠️ {{ errorMsg }}
+    </div>
+
+  </div>
+</div>
